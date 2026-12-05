@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: esrom-experience-db
+    restart: always
+    environment:
+      POSTGRES_USER: esrom_user
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set the DB_PASSWORD environment variable}
+      POSTGRES_DB: esrom-experience-db
+    ports:
+      - "5432:5432"
+    networks:
+      - esrom-experience-net
+
+networks:
+  esrom-experience-net:

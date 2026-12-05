@@ -1,0 +1,32 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-insert-experience
+      author: esromb
+      changes:
+        - insert:
+            tableName: experience
+            columns:
+              - column:
+                  name: company_name
+                  value: "Alpha Omega"
+              - column:
+                  name: start_date
+                  value: "01-20-2023"
+              - column:
+                  name: current
+                  valueBoolean: true
+        - insert:
+            tableName: experience
+            columns:
+              - column:
+                  name: company_name
+                  value: "Incomm Payment"
+              - column:
+                  name: start_date
+                  value: "09-20-2022"
+              - column:
+                  name: end_date
+                  value: "01-20-2023"
+              - column:
+                  name: current
+                  valueBoolean: false
