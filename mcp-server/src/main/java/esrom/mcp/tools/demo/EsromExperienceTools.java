@@ -21,7 +21,7 @@ public class EsromExperienceTools {
         return experienceRepository.findAll();
     }
 
-    @McpTool(name= "add-esrom-experience", description = "This will add new work experience")
+    @McpTool(name= "add-esrom-experience", description = "This will add new work experience for Esrom")
     public Experience addExperience(@McpToolParam String companyName, @McpToolParam Date startDate,  @McpToolParam(required = false) Date endDate, @McpToolParam Boolean isCurrent) {
         return experienceRepository.save(new Experience(null, companyName, startDate, endDate, isCurrent));
     }
