@@ -8,8 +8,69 @@ npx @modelcontextprotocol/inspector
 
 After inspector open a browser window edit the server that has streamable http to match your mcp server
 
-![img.png](img.png)
+<img width="531" height="284" alt="image" src="https://github.com/user-attachments/assets/27b92f29-5d63-4041-8214-9015b2ac3641" />
+
 
 click on Tools after connecting to your mcp server. You should see something like this:
 
-![img_1.png](img_1.png)
+<img width="1177" height="545" alt="image" src="https://github.com/user-attachments/assets/0db23e7c-622e-44ba-941a-e786c5620dc9" />
+
+Click execute tools
+
+<img width="1507" height="632" alt="image" src="https://github.com/user-attachments/assets/9a664a10-4a3e-4fe3-bb43-999b37eb2ce3" />
+
+After starting both mcp client (port 8082) and server (port 8081) and request insomnia you should see list of experience pre-poplulated in the DB
+
+#Request Payload
+
+```
+Please list out all experience for Esrom from all providers
+
+```
+
+Response:
+
+```
+Based on the tool call response, here is the list of experiences for Esrom from all providers:
+
+* Alpha Omega: January 20, 2023 - present
+* Incomm Payment: September 20, 2022 - January 20, 2023
+
+```
+This Data is pre-populated in the mcp server with the following liquibase change log file mcp-server/src/main/resources/database/changelog/001-create-experience.yaml
+
+```
+databaseChangeLog:
+  - changeSet:
+      id: 001
+      author: esromb
+      preConditions:
+        - dbms:
+            type: postgresql
+      changes:
+        - createTable:
+            tableName: experience
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: company_name
+                  type: VARCHAR(250)
+              - column:
+                  name: start_date
+                  type: DATE
+              - column:
+                  name: end_date
+                  type: DATE
+              - column:
+                  name: current
+                  type: BOOLEAN
+
+```
+<img width="964" height="390" alt="image" src="https://github.com/user-attachments/assets/98440d53-88ac-4eb6-ba28-a8bf05b0d647" />
+
+
