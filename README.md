@@ -15,6 +15,21 @@ click on Tools after connecting to your mcp server. You should see something lik
 
 <img width="1177" height="545" alt="image" src="https://github.com/user-attachments/assets/0db23e7c-622e-44ba-941a-e786c5620dc9" />
 
+After implementing Okta oauth2 authentication and authorization you will be redirected to:
+
+<img width="1450" height="786" alt="image" src="https://github.com/user-attachments/assets/cdf4e8e9-9fb4-4bae-972c-c856ca04a35b" />
+
+Authenticate the user with okta account I created for this project
+
+<img width="1210" height="637" alt="image" src="https://github.com/user-attachments/assets/eccf7f39-3b57-4967-9466-aeedc0053934" />
+
+Once authenticated you will see something like this:
+
+<img width="1466" height="832" alt="image" src="https://github.com/user-attachments/assets/9b002489-8702-4407-8da7-1c44ed1194d1" />
+
+
+
+
 Click execute tools
 
 <img width="1507" height="632" alt="image" src="https://github.com/user-attachments/assets/9a664a10-4a3e-4fe3-bb43-999b37eb2ce3" />
