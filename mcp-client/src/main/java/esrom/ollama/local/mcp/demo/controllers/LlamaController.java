@@ -1,4 +1,4 @@
-package esrom.ollama.local.rag.demo.controllers;
+package esrom.ollama.local.mcp.demo.controllers;
 
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.mcp.SyncMcpToolCallbackProvider;

@@ -1,10 +1,10 @@
-package esrom.ollama.local.rag.demo;
+package esrom.mcp.tools.authserver.demo;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class ApplicationTests {
+class McpChatDemoApplicationTests {
 
 	@Test
 	void contextLoads() {

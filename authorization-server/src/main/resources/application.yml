@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: mcp-chat-demo-auth-server
+  security:
+    oauth2:
+      client:
+        registration:
+          okta:
+            client-id: ${OKTA_CLIENT_ID}
+            client-secret: ${OKTA_CLIENT_SECRET}
+            scope: openid, profile, email
+        provider:
+          okta:
+            authorization-uri: https://integrator-3255450.okta.com/oauth2/v1/authorize
+            issuer-uri: https://integrator-3255450.okta.com
+      authorizationserver:
+        client:
+          mcp-server:
+            registration:
+              client-id: "mcp-server"
+              client-secret: "{noop}secret"  # {noop} = plain text, for dev only!
+              client-authentication-methods:
+                - "client_secret_basic"
+                - "client_secret_post"
+              authorization-grant-types:
+                - "authorization_code"
+                - "refresh_token"
+              redirect-uris:
+                - "http://localhost:8080/authorized"
+                - "http://localhost:8080/login/oauth2/code/mcp"
+              scopes:
+                - "openid"
+                - "profile"
+                - "email"
+                - "mcp.server"
+                - "mcp.tools"
+            require-proof-key: false  # PKCE disabled for simplicity
+            token:
+              authorization-code-time-to-live: PT5M
+              access-token-time-to-live: PT15M
+              refresh-token-time-to-live: P1D
+server:
+  port: 9000

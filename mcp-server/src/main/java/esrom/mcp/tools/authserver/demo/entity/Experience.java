@@ -1,4 +1,4 @@
-package esrom.mcp.tools.demo.entity;
+package esrom.mcp.tools.authserver.demo.entity;
 
 import jakarta.persistence.*;
 

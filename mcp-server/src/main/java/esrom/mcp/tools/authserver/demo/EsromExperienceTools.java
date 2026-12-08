@@ -1,7 +1,7 @@
-package esrom.mcp.tools.demo;
+package esrom.mcp.tools.authserver.demo;
 
-import esrom.mcp.tools.demo.entity.Experience;
-import esrom.mcp.tools.demo.repository.ExperienceRepository;
+import esrom.mcp.tools.authserver.demo.entity.Experience;
+import esrom.mcp.tools.authserver.demo.repository.ExperienceRepository;
 import org.springframework.ai.mcp.annotation.McpTool;
 import org.springframework.ai.mcp.annotation.McpToolParam;
 import org.springframework.beans.factory.annotation.Autowired;
