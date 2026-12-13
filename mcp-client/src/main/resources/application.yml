@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: mcp-client
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        options:
+          model: llama3.1
+    mcp:
+      client:
+        request-timeout: 60s
+        initialized: true
+        toolcallback:
+          enabled: true
+        type: SYNC
+        streamable-http:
+          connections:
+            esrom-mcp-server:
+              url: http://localhost:8081
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://integrator-3255450.okta.com/oauth2/default
+      client:
+        registration:
+          okta:
+            provider: okta
+            client-id: ${OKTA_CLIENT_ID}
+            client-secret: ${OKTA_CLIENT_SECRET}
+            authorization-grant-type: authorization_code # Single value only
+          mcp-server:
+            provider: mcp-server
+            client-id: ${MCP_CLIENT_ID}
+            client-secret: ${MCP_CLIENT_SECRET}
+            authorization-grant-type: client_credentials # Single value only
+            scope: openid, profile, email, mcp.server, mcp.tools
+        provider:
+          okta:
+            issuer-uri: https://integrator-3255450.okta.com/oauth2/default
+          mcp-server:
+            token-uri: http://localhost:9000/oauth2/token
+            authorization-uri: http://localhost:9000/oauth2/authorize
+            issuer-uri: http://localhost:9000
+
+server:
+  port: 8082

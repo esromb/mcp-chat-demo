@@ -3,21 +3,13 @@ spring:
     name: mcp-chat-demo-auth-server
   security:
     oauth2:
-      resourceserver:
-        jwt:
-          jwks_uri: https://integrator-3255450.okta.com/oauth2/v1/keys
       client:
         registration:
           okta:
             client-id: ${OKTA_CLIENT_ID}
             client-secret: ${OKTA_CLIENT_SECRET}
             scope: openid, profile, email, mcp.tools, mcp.server
-            redirect-uris:
-              - "http://127.0.0.1:6274/oauth/callback"
-              - "http://localhost:8081/authorized"
-              - "http://localhost:8081/login/oauth2/code/mcp"
-              - "http://localhost:8082/authorized"
-              - "http://localhost:8082/login/oauth2/code/mcp"
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
         provider:
           okta:
             issuer-uri: https://integrator-3255450.okta.com/oauth2/default
@@ -25,18 +17,23 @@ spring:
         client:
           mcp-server:
             registration:
-              client-id: "mcp-server"
-              client-secret: "{noop}secret"  # {noop} = plain text, for dev only!
+              client-id: ${MCP_CLIENT_ID}
+              client-secret: ${MCP_CLIENT_SECRET}  # {noop} = plain text, for dev only!
               client-authentication-methods:
                 - "client_secret_basic"
                 - "client_secret_post"
+                - "client_secret_jwt"
               authorization-grant-types:
+                - "authorization_code"
                 - "client_credentials"
                 - "refresh_token"
               redirect-uris:
+                - "https://app.insomnia.rest/oauth/redirect"
+                - "http://127.0.0.1:6274/oauth/callback"
                 - "http://localhost:8081/authorized"
+                - "http://localhost:8082/authorized"
                 - "http://localhost:8081/login/oauth2/code/mcp"
-                - "http://localhost:8081/login/oauth2/code/mcp"
+                - "http://localhost:8082/login/oauth2/code/mcp"
               scopes:
                 - "openid"
                 - "profile"
@@ -60,4 +57,4 @@ logging:
   level:
     root: INFO
     org.springframework.security: DEBUG
-    org.springframework.security.oauth2: DEBUG
+    org.springframework.security.oauth2: TRACE
