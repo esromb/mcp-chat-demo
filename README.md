@@ -5,11 +5,6 @@ Install ollama and run standalone llama 3.1:
 ollama run llama3.1
 
 ```
-#To inspect MCP server run the below code
-
-```
-npx @modelcontextprotocol/inspector
-```
 
 Start Authorization-server first then mcp-server and last mcp-client. The mcp-server depends on authorization server and mcp-client depends on mcp-server for mcp tools discovery and initialization. 
 
