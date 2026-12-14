@@ -1,21 +1,31 @@
 
+Install ollama and run standalone llama 3.1:
 
+```
+ollama run llama3.1
+
+```
 #To inspect MCP server run the below code
 
 ```
 npx @modelcontextprotocol/inspector
 ```
 
-After inspector open a browser window edit the server that has streamable http to match your mcp server
+Start Authorization-server first then mcp-server and last mcp-client. The mcp-server depends on authorization server and mcp-client depends on mcp-server for mcp tools discovery and initialization. 
+
+#Run MCP Inspector:
+
+```
+npx @modelcontextprotocol/inspector http://localhost:8081/mcp       
+
+```
+
+
 
 <img width="531" height="284" alt="image" src="https://github.com/user-attachments/assets/27b92f29-5d63-4041-8214-9015b2ac3641" />
 
 
-click on Tools after connecting to your mcp server. You should see something like this:
-
-<img width="1177" height="545" alt="image" src="https://github.com/user-attachments/assets/0db23e7c-622e-44ba-941a-e786c5620dc9" />
-
-After implementing Okta oauth2 authentication and authorization you will be redirected to:
+click on Tools after connecting to your mcp server:
 
 <img width="1450" height="786" alt="image" src="https://github.com/user-attachments/assets/cdf4e8e9-9fb4-4bae-972c-c856ca04a35b" />
 
