@@ -86,6 +86,11 @@ databaseChangeLog:
                   type: BOOLEAN
 
 ```
-<img width="964" height="390" alt="image" src="https://github.com/user-attachments/assets/98440d53-88ac-4eb6-ba28-a8bf05b0d647" />
+
+Insomnia request with ouath2 update:
+
+
+<img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/fa2b7f8d-d0a0-42c0-81de-cb826e87c35d" />
+
 
 
